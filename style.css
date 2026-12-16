@@ -1,0 +1,662 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090314;
+  /* Fondo galáctico con degradado */
+  background: radial-gradient(circle at center, #1b0a33 0%, #080214 100%);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Contenedor del celular */
+.slider-container {
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Estilos de cada diapositiva */
+.slide {
+  display: none; /* Ocultas por defecto */
+  width: 100%;
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide.active {
+  display: flex; /* Solo se muestra la activa */
+}
+
+/* Fuentes y Efectos Neón */
+.font-cursiva {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  color: #ff80df;
+  text-shadow: 0 0 10px #ff00a0, 0 0 20px #ff00a0;
+  margin: 15px 0;
+}
+
+.glow-text {
+  color: #d175ff;
+  text-shadow: 0 0 15px #b026ff, 0 0 30px #b026ff;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  color: #e2cbf7;
+}
+
+p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #cbb9e2;
+  margin-bottom: 15px;
+}
+
+/* Listas de estrellas */
+.star-list {
+  list-style: none;
+  text-align: left;
+  margin: 15px 0;
+}
+
+.star-list li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: #e9d5ff;
+}
+
+/* Marcos e íconos */
+.heart-icon, .galaxy-icon, .planet-icon, .gift-box, .neon-heart {
+  font-size: 2.5rem;
+  margin: 15px 0;
+  filter: drop-shadow(0 0 10px #b026ff);
+}
+
+.photo-frame {
+  width: 200px;
+  height: 220px;
+  border: 3px solid #ff80df;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(255, 128, 223, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.music-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 15px 0;
+  width: 100%;
+}
+
+/* Botón inicial */
+.btn-start {
+  background: linear-gradient(45deg, #a855f7, #ec4899);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 15px #ec4899;
+  margin-top: 20px;
+  transition: transform 0.2s;
+}
+
+.btn-start:active {
+  transform: scale(0.95);
+}
+
+/* Navegación inferior */
+.navigation {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 6px 18px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: auto;             /* Evita que se encoja */
+  min-width: 140px;        /* Asegura ancho suficiente */
+  white-space: nowrap;     /* OBLIGA a que "2 / 13" quede en una sola línea */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Soporte para bordes de pantalla e indicadores gestuales en móviles */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .navigation {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
+
+.navigation button {
+  background: none;
+  border: none;
+  color: #ff80df;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+#pageIndicator {
+  font-size: 0.85rem;
+  color: #aaa;
+  white-space: nowrap;     /* Garantiza que no haga salto de línea */
+}
+
+.small-text {
+  font-size: 0.75rem;
+  color: #8a7b9d;
+}
+
+/* Animación de transición suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CONTENEDOR DE ESTRELLAS PURA CSS */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Base de las estrellas */
+.star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ffffff, 0 0 20px #e2cbf7;
+  animation: pulseTwinkle 3s infinite ease-in-out;
+}
+
+/* Distribución y tamaños individuales */
+.star.s1 { top: 15%; left: 20%; width: 3px; height: 3px; animation-delay: 0s; }
+.star.s2 { top: 35%; left: 80%; width: 4px; height: 4px; animation-delay: 0.8s; }
+.star.s3 { top: 65%; left: 15%; width: 2px; height: 2px; animation-delay: 1.5s; }
+.star.s4 { top: 75%; left: 70%; width: 5px; height: 5px; animation-delay: 0.3s; }
+.star.s5 { top: 25%; left: 50%; width: 3px; height: 3px; animation-delay: 2s; }
+
+/* Animación para que las estrellas titilen / parpadeen */
+@keyframes pulseTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+/* Fondo con nebulosas flotando */
+body {
+  background: radial-gradient(ellipse at bottom, #1b0734 0%, #08020f 100%);
+  position: relative;
+}
+
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Base de estrellas brillando */
+.star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffffff, 0 0 15px #e2cbf7;
+  animation: pulseTwinkle 2.5s infinite ease-in-out;
+}
+
+/* Posiciones y variaciones para dar densidad */
+.star.s1  { top: 10%; left: 15%; width: 3px; height: 3px; animation-delay: 0s; }
+.star.s2  { top: 20%; left: 85%; width: 4px; height: 4px; animation-delay: 0.7s; }
+.star.s3  { top: 35%; left: 25%; width: 2px; height: 2px; animation-delay: 1.2s; }
+.star.s4  { top: 45%; left: 75%; width: 5px; height: 5px; animation-delay: 0.3s; box-shadow: 0 0 12px #ff80df; }
+.star.s5  { top: 60%; left: 10%; width: 3px; height: 3px; animation-delay: 1.8s; }
+.star.s6  { top: 70%; left: 90%; width: 2px; height: 2px; animation-delay: 0.5s; }
+.star.s7  { top: 80%; left: 45%; width: 4px; height: 4px; animation-delay: 2.1s; }
+.star.s8  { top: 15%; left: 60%; width: 2px; height: 2px; animation-delay: 1.4s; }
+.star.s9  { top: 88%; left: 20%; width: 3px; height: 3px; animation-delay: 0.9s; }
+.star.s10 { top: 30%; left: 40%; width: 4px; height: 4px; animation-delay: 1.6s; }
+.star.s11 { top: 50%; left: 5%;  width: 2px; height: 2px; animation-delay: 0.2s; }
+.star.s12 { top: 75%; left: 65%; width: 3px; height: 3px; animation-delay: 2.4s; }
+
+@keyframes pulseTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50%      { opacity: 1;   transform: scale(1.4); }
+}
+
+/* ==========================================
+   ESTRELLAS FUGACES (SHOOTING STARS)
+   ========================================== */
+
+.shooting-star {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(-45deg, #ffffff, rgba(255, 255, 255, 0));
+  border-radius: 999px;
+  filter: drop-shadow(0 0 6px #ff80df);
+  animation: tail 3s ease-in-out infinite, shooting 3s ease-in-out infinite;
+  opacity: 0;
+}
+
+.shooting-star:nth-child(1) {
+  top: 10%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.shooting-star:nth-child(2) {
+  top: 35%;
+  left: 55%;
+  animation-delay: 2.5s;
+}
+
+.shooting-star:nth-child(3) {
+  top: 60%;
+  left: 15%;
+  animation-delay: 5s;
+}
+
+@keyframes tail {
+  0% { width: 0; }
+  30% { width: 120px; }
+  100% { width: 0; }
+}
+
+@keyframes shooting {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-400px) translateY(400px) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   MEJORA DE CONTENEDOR TIPO CRISTAL (GLASSMORPHISM)
+   ========================================== */
+
+.slide {
+  background: rgba(255, 255, 255, 0.03);
+  margin: 20px auto 70px auto; 
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 30px 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37),
+              0 0 20px rgba(176, 38, 255, 0.15);
+}
+
+/* ==========================================
+   PLANETAS Y CORAZONES NEÓN FLOTANTES
+   ========================================== */
+
+/* Estilo base para elementos flotantes */
+.floating-element {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+  animation: floatAnim 6s ease-in-out infinite alternative;
+}
+
+/* Planeta Neón 1 (Arriba a la izquierda) */
+.planet-1 {
+  top: 8%;
+  left: 6%;
+  font-size: 3.2rem;
+  filter: drop-shadow(0 0 15px #b026ff) drop-shadow(0 0 30px #8000ff);
+  animation-duration: 7s;
+}
+
+/* Galaxia / Nebulosa 2 (Abajo a la derecha) */
+.planet-2 {
+  bottom: 12%;
+  right: 8%;
+  font-size: 3.8rem;
+  filter: drop-shadow(0 0 20px #ff416c) drop-shadow(0 0 35px #ff4b2b);
+  animation-duration: 9s;
+}
+
+/* Corazón Neón 1 (Arriba a la derecha) */
+.heart-neon-1 {
+  top: 15%;
+  right: 12%;
+  font-size: 2.2rem;
+  filter: drop-shadow(0 0 12px #ff80df) drop-shadow(0 0 25px #ff00a0);
+  animation-duration: 5s;
+}
+
+/* Corazón Neón 2 (Abajo a la izquierda) */
+.heart-neon-2 {
+  bottom: 18%;
+  left: 10%;
+  font-size: 2.5rem;
+  filter: drop-shadow(0 0 15px #d175ff) drop-shadow(0 0 30px #b026ff);
+  animation-duration: 8s;
+}
+
+/* Estrellita / Destello Neón en el centro superior */
+.heart-neon-3 {
+  top: 48%;
+  left: 3%;
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 10px #ffffff) drop-shadow(0 0 20px #e2cbf7);
+  animation-duration: 6s;
+}
+
+/* Animación de levitación/flotación suave */
+@keyframes floatAnim {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-18px) rotate(5deg) scale(1.08);
+  }
+  100% {
+    transform: translateY(10px) rotate(-3deg) scale(0.95);
+  }
+}
+
+/* ==========================================
+   AJUSTE DE LA CARTA Y SOBRE INTERACTIVO
+   ========================================== */
+
+.envelope-wrapper {
+  perspective: 1000px;
+  cursor: pointer;
+  margin: 40px auto 20px auto; /* Mayor espacio superior para dar aire al título */
+  width: 240px;
+  height: 150px;
+  position: relative;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #2a1147;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(176, 38, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: visible; /* Permite que la carta suba limpiamente al abrir */
+}
+
+/* Sello o ícono central */
+.heart-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  z-index: 4;
+  transition: opacity 0.3s ease;
+  filter: drop-shadow(0 0 8px #ff80df);
+}
+
+/* Carta interior oculta correctamente */
+.letter {
+  position: absolute;
+  bottom: 5px;
+  left: 10px;
+  right: 10px;
+  height: 90%;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  color: #1b0734;
+  z-index: 2;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(0); /* Alineada dentro por defecto */
+}
+
+.letter-text {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #2a1147;
+  text-align: center;
+}
+
+/* Solapa superior */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: #3b1863;
+  border-radius: 12px 12px 0 0;
+  transform-origin: top;
+  transition: transform 0.5s ease;
+  z-index: 3;
+}
+
+/* Bolsillo inferior que cubre la carta */
+.pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  background: #240d3d;
+  border-radius: 0 0 12px 12px;
+  z-index: 3;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ESTADO ABIERTO AL HACER CLIC */
+.envelope-wrapper.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-wrapper.open .letter {
+  transform: translateY(-90px); /* Sube la carta suavemente */
+  z-index: 5;
+}
+
+.envelope-wrapper.open .heart-seal {
+  opacity: 0;
+}
+
+/* ==========================================
+   BOTÓN / REGALO INTERACTIVO
+   ========================================== */
+
+.gift-card-trigger {
+  margin: 30px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed #ff80df;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gift-card-trigger:active {
+  transform: scale(0.95);
+}
+
+.gift-icon-animated {
+  font-size: 3.5rem;
+  animation: bounce 2s infinite ease-in-out;
+  filter: drop-shadow(0 0 10px #ff00a0);
+}
+
+.click-text {
+  color: #ff80df;
+  font-weight: 600;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ==========================================
+   VENTANA EMERGENTE (MODAL FULLSCREEN)
+   ========================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(8, 2, 15, 0.85); /* Fondo oscuro borroso */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Estado activo del modal */
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 85vw;
+  max-height: 80vh;
+  transform: scale(0.7);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1); /* Efecto pop-up dinámico */
+}
+
+.modal-image {
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(255, 128, 223, 0.5), 0 0 10px rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Botón X de cierre */
+.close-btn {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  filter: drop-shadow(0 0 5px #ff00a0);
+}
+
+/* ==========================================
+   ESTILOS DEDICADOS PARA LA DIAPOSITIVA 2
+   ========================================== */
+
+/* Limitar tamaño de texto en la diapositiva de música */
+.music-desc {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin: 10px 0;
+}
+
+/* Tarjeta del reproductor estilizada */
+.music-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 12px 0;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.song-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ff80df;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Estilo para integrar el reproductor nativo */
+.music-card audio {
+  width: 100%;
+  height: 36px;
+  border-radius: 20px;
+  outline: none;
+  filter: invert(0.9) hue-rotate(240deg); /* Adapta los colores nativos al tono morado/neón */
+}
+
+/* Control de altura en diapositivas largas */
+.slide {
+  max-height: 85vh; /* Evita que la tarjeta supere la pantalla */
+  overflow-y: auto;  /* Si por algún motivo se pasa, permite un scroll interno suave */
+}

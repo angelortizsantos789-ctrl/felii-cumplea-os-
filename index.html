@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Algo especial para ti ✨</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Fuente elegante en cursiva -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>>
+
+ <body>
+  
+  <div class="galaxy-background"> 
+    <div class="star s1"></div>
+    <div class="star s2"></div>
+    <div class="star s3"></div>
+    <div class="star s4"></div>
+    <div class="star s5"></div>
+    <div class="star s6"></div>
+    <div class="star s7"></div>
+    <div class="star s8"></div>
+    <div class="star s9"></div>
+    <div class="star s10"></div>
+    <div class="star s11"></div>
+    <div class="star s12"></div>
+    <div class="star s13"></div>
+    <div class="star s14"></div>  
+    <div class="star s15"></div>
+    <div
+
+    <!-- Estrellas fugaces animadas -->
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <!-- ELEMENTOS CÓSMICOS ANIMADOS -->
+    <div class="floating-element planet-1">🪐</div>
+    <div class="floating-element planet-2">⭐</div>
+    <div class="floating-element heart-neon-1">💜</div>
+    <div class="floating-element heart-neon-2">⭐</div>
+    <div class="floating-element heart-neon-3">✨</div>
+  </div>
+    
+    <!-- DIAPOSITIVA 1 -->
+    <div class="slide active">
+      <h1 class="font-cursiva">17/12/2026...</h1>
+      <p>para Julii </p>
+      <div class="heart-icon">💜</div>
+      <button class="btn-start" onclick="nextSlide()">Tengo algo para ti →</button>
+    </div>
+
+    <!-- DIAPOSITIVA 2 -->
+    <div class="slide">
+      <div class="heart-icon">🧸</div>
+      <h2>ANTES QUE NADA...</h2>
+      <p>te dejo esta cancion para que la escuches mientras seguis viendo lo demas, tomala como fondo jaja, no tiene nada que ver con cumpleaños, te la dedico por que es de tae y una de mis fav, y por que quiero darte tematica con cosas que espero te gustan</p>
+      
+      <div class="music-card">
+        <p><strong>Sweet Night🧸</strong></p>
+        <audio controls id="bgMusic">
+          <source src="cancion.mpeg" type="audio/mpeg">
+          Tu navegador no soporta audio.
+        </audio>
+      </div>
+      <p class="small-text">(dale play guapa)</p>
+    </div>
+
+    <!-- DIAPOSITIVA 3 -->
+    <div class="slide">
+      <div class="heart-constellation">✨ 💖 ✨</div>
+      <h2p>por que la tematica de galaxia y el color morado?</h2p>
+      <p>Morado por bts y galaxia por que sos como una escrita por ellos como mikrokosmos y cada estrella representando tus virtudes como:</p>
+      <ul class="star-list">
+        <li>⭐ Tu sonrisa</li>
+        <li>⭐ Tu personalidad</li>
+        <li>⭐ Tu voz</li>
+        <li>⭐ Y todo lo que te hace única</li>
+      </ul>
+      <div class="heart-icon">💜</div>
+    </div>
+
+
+<!-- DIAPOSITIVA 4 (IMAGEN EMERGENTE) -->
+<div class="slide">
+  <h2>Tengo una sorpresa para ti...</h2>
+  <p class="small-text">(Toca el regalo para ver la imagen)</p>
+
+  <!-- Botón / Ícono interactivo -->
+  <div class="gift-card-trigger" onclick="openImageModal()">
+    <div class="gift-icon-animated">💌</div>
+    <p class="click-text">Toca aquí ✨</p>
+  </div>
+</div>
+
+<!-- VENTANA PARA LA IMAGEN -->
+<div id="imageModal" class="modal-overlay" onclick="closeImageModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close-btn" onclick="closeImageModal()">&times;</span>
+    <img src="imagen.jpeg" alt="Detalle especial" class="modal-image">
+  </div>
+</div>
+
+ <!-- DIAPOSITIVA 4-->
+    <div class="slide">
+      <div class="heart-constellation">😺</div>
+      <h2>te gusto?...</h2>
+      <p>yo la hice!! jajaja una carta con presupuesto humilde por que darte una en fisico no es opcion, mi letra es bien fea asi que ni modo, asi si me quedan decentes aunque ni tanto xdd, falta el regalo...algun dia en la vida cuadramos con mi economia humilde, a ver que sale ajajaj ><  </p>
+     <p>pero bueno... </p>
+      <div class="heart-icon">💜</div>
+    </div>
+
+
+
+    <!-- DIAPOSITIVA 5 -->
+    <div class="slide">
+      <div class="photo-frame">
+       <img src="foto.jpeg" alt="Foto especial" class="photo" style="width: 200px; height: 200px; object-fit: cover; border-radius: 12px;">
+      </div>
+      <h2>Gracias por existir❤️‍🩹</h2>
+      <p>gracias por tu presencia tan linda y determinada</p>
+     <p class="small-text">(te robe una foto para que haya arte en este asunto)</p>
+      <div class="heart-icon">😗</div>
+    </div>
+
+    <!-- DIAPOSITIVA 6 -->
+    <div class="slide">
+      <h2>te deseo.</h2>
+      <p>Un cumpleaños lleno de todo lo bonito que te mereces:</p>
+      <ul class="star-list">
+        <li>✨ Alegría</li>
+        <li>✨ Salud</li>
+        <li>✨ Éxitos</li>
+        <li>✨ Mucha paz</li>
+        <li>✨ Y a Diosito de tu lado</li>
+      </ul>
+      <div class="heart-icon">🤍</div>
+    </div>
+
+    <!-- DIAPOSITIVA 7 -->
+   <div class="slide">
+      <div class="galaxy-icon">🌌</div>
+      <h2>sos una galaxia llena de cosas bonitas...</h2>
+      <p>Tenes una personalidad única, un humor unico, una escencia y una voz para canntar que waoo te admiro, haces momentos bonitos incluso sin intentarlo.</p>
+      <div class="heart-icon">💜</div>
+    </div>
+
+    <!-- DIAPOSITIVA 8 -->
+    <div class="slide">
+      <h2>Y si algún día lo olvidas...</h2>
+      <p>Solo recuerda:</p>
+      <p><em>Eres increíble, inteligente y capaz de lograr todo lo que te propongas.</em></p>
+      <h1 class="font-cursiva">La mejor de todas💕</h1>
+    </div>
+
+    <!-- DIAPOSITIVA 9 -->
+    <div class="slide">
+      <div class="neon-heart">💜</div>
+      <h2>Gracias por ser tú...</h2>
+      <p>Por tu forma de reír, por tus ocurrencias, por tu estilo y por todo lo que compartis conmigo.</p>
+      <div class="heart-icon">💖</div>
+    </div>
+
+    <!-- DIAPOSITIVA 10 -->
+    <div class="slide">
+      <h2>Hoy no solo celebran tu cumpleaños...</h2>
+      <p>También la gratitud de que Diosito te ama y te cuida asta el dia de hoy.</p>
+      <h1 class="font-cursiva glow-text">¡Feliz Cumpleaños pisiosa!❤️</h1>
+    </div>
+
+    <!-- DIAPOSITIVA 11 -->
+    <div class="slide">
+      <div class="gift-box">🎁</div>
+      <h2>Y por último...</h2>
+      <p>Quiero sepas que estoy para vos, a penas y recien somos un poco cercanos jaja pero yo te kiero mushoo y estaria encantado de ser tomado en cuenta por ti</p>
+      <h2 class="font-cursiva">¡Feliz Cumpleaños! 💕</h2>
+    </div>
+
+    <!-- DIAPOSITIVA 12 -->
+    <div class="slide">
+      <h2>Gracias por llegar hasta aquí...</h2>
+      <p>Espero que te haya gustado este pequeño detalle,fue hecho con mucho cariño para ti, quizas no es el mejor para una futura ingeniera que conoce de esto... todavia estoy aprendiendo este mundo jaja hay me sacas los errores depois y si no a terminado la cancion no te vas asta que termine >:3 jajaja</p>
+      <h1 class="font-cursiva glow-text">Life goes on ♡</h1>
+      <p class="small-text">- finnn -</p>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+    <div class="navigation">
+      <button id="prevBtn" onclick="prevSlide()">←</button>
+      <span id="pageIndicator">1 / 12</span>
+      <button id="nextBtn" onclick="nextSlide()">→</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
